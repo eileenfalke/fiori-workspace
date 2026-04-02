@@ -1,0 +1,15 @@
+# Node / UI5
+node_modules
+dist
+resources
+test-resources
+
+# IDE / BAS
+.vscode
+.project
+.settings
+
+# Environment
+.env
+*.log
+.DS_Store

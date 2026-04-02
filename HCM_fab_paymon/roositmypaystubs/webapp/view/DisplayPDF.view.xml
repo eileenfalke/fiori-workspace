@@ -1,0 +1,42 @@
+<!--
+
+    Copyright (C) 2009-2019 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+<mvc:View controllerName="roosit.mypaystubs.controller.DisplayPDF" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:semantic="sap.m.semantic" xmlns="sap.m">
+	<semantic:FullscreenPage id="displayPDFPage" navButtonPress="onNavBack" showNavButton="true" showFooter="{objectView>/showFooter}"
+		floatingFooter="true" title="{i18n>objectTitle}" busy="{objectView>/busy}" busyIndicatorDelay="{objectView>/delay}" enableScrolling="false">
+		<semantic:content>
+			<!-- preemtive warning to indicate that popups might be blocked-->
+			<MessageStrip id="mobileMessageStrip" showCloseButton="false" showIcon="true" text="{i18n>checkPopupsMobile}" type="Warning" visible="{objectView>/showMobileMessageStrip}"  />
+			<!-- error to indicate that an automatic opening the pdf via popup failed-->
+			<MessageStrip id="popupActuallyBlockedMessageStrip" showCloseButton="false" showIcon="true" text="{i18n>popupActuallyBlockedMessageStrip}" type="Error" visible="{objectView>/showPopupActuallyBlockedMessageStrip}"  />
+			<!-- error to indicate that opening the pdf automatically failed-->
+			<MessageStrip id="tryManualDownloadMessageStrip" showCloseButton="false" showIcon="true" text="{i18n>tryManualDownloadMessageStrip}" type="Information" visible="{objectView>/showTryManualDownloadMessageStrip}"  />
+			<!-- big custom download-button -->
+			<FlexBox 
+				width="100%" 
+				alignItems = "Center"
+				justifyContent = "Center"
+			>
+				<!--some attributes of the icon are not officially customisable. Those are customised in style.css, using the class customIconButton -->
+				<core:Icon
+					id = "openAsPdfButtonIcon"
+					class = "customIconButton sapUiSmallMargin"
+					decorative = "false"
+					size = "4rem"
+					src = "sap-icon://download"
+					tooltip = "{i18n>openPDFInNewWindow}"
+					visible="{objectView>/showManualDownloadButton}"
+					press = "onOpenInNewWindowPressed"
+					backgroundColor = "Contrast"
+					activeColor = "Default"
+					activeBackgroundColor = "Default"					
+				/>
+			</FlexBox>
+			<!-- dynamically filled in DisplayPDF.controller.js-->
+			<PDFViewer id="pdfViewer" displayType="Embedded" isTrustedSource="true"/>
+		</semantic:content>
+	</semantic:FullscreenPage>
+</mvc:View>

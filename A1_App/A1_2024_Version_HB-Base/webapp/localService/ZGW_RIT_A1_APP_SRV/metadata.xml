@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0"
+    xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+    xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+    xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZGW_RIT_A1_APP_SRV" xml:lang="de" sap:schema-version="1"
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Dauerantrag" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="Begda"/>
+                    <PropertyRef Name="Endda"/>
+                </Key>
+                <Property Name="Action" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Operation" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personalnr" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Begda" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Gültig ab" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endda" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Gültig bis" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TypeBs1" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Art Einsatzstelle"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cAnartBs1" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Anschriftenart"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cKeyBs1" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Anschriftenschlüssel"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LandBs1" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Land" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NameBs1" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Beschäftigungsstelle"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StrasseBs1" Type="Edm.String" Nullable="false" MaxLength="33" sap:unicode="false" sap:label="Strasse" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HausnrBs1" Type="Edm.String" Nullable="false" MaxLength="9" sap:unicode="false" sap:label="Hausnummer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZusatzBs1" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Anschriftenzusatz"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PlzBs1" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Postleitzahl" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrtBs1" Type="Edm.String" Nullable="false" MaxLength="34" sap:unicode="false" sap:label="Ort" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TypeBs2" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Art Einsatzstelle"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cAnartBs2" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Anschriftenart"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cKeyBs2" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Anschriftenschlüssel"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LandBs2" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Land" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NameBs2" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Beschäftigungsstelle"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StrasseBs2" Type="Edm.String" Nullable="false" MaxLength="33" sap:unicode="false" sap:label="Strasse" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HausnrBs2" Type="Edm.String" Nullable="false" MaxLength="9" sap:unicode="false" sap:label="Hausnummer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZusatzBs2" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Anschriftenzusatz"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PlzBs2" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Postleitzahl" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrtBs2" Type="Edm.String" Nullable="false" MaxLength="34" sap:unicode="false" sap:label="Ort" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TypeBs3" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Art Einsatzstelle"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cAnartBs3" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Anschriftenart"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cKeyBs3" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Anschriftenschlüssel"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LandBs3" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Land" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NameBs3" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Beschäftigungsstelle"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StrasseBs3" Type="Edm.String" Nullable="false" MaxLength="33" sap:unicode="false" sap:label="Strasse" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HausnrBs3" Type="Edm.String" Nullable="false" MaxLength="9" sap:unicode="false" sap:label="Hausnummer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZusatzBs3" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Anschriftenzusatz"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PlzBs3" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Postleitzahl" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrtBs3" Type="Edm.String" Nullable="false" MaxLength="34" sap:unicode="false" sap:label="Ort" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HeimatIt0006Subtyp" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Subtyp"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="KvArt" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Krankenversicherung"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sva05Mnrbv" Type="Edm.String" Nullable="false" MaxLength="17" sap:unicode="false" sap:label="Mitgliedsnummer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="KzWeitereTaetigkeit" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="weitere Tätigkeit"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TypeTaetigkeitDe" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Art Einsatz in DE"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cAnartTaetigkeitDe" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Anschriftenart"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cKeyTaetigkeitDe" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Anschriftenschlüssel"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NameTaetigkeitDe" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Beschäftigungsstelle"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StrasseTaetigkeitDe" Type="Edm.String" Nullable="false" MaxLength="33" sap:unicode="false" sap:label="Strasse"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HausnrTaetigkeitDe" Type="Edm.String" Nullable="false" MaxLength="9" sap:unicode="false" sap:label="Hausnummer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZusatzTaetigkeitDe" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Anschriftenzusatz"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PlzTaetigkeitDe" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Postleitzahl"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrtTaetigkeitDe" Type="Edm.String" Nullable="false" MaxLength="34" sap:unicode="false" sap:label="Ort" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cAnartBv1" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Anschriftenart"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cKeyBv1" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Anschriftenschlüssel"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Land" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Land1"/>
+                </Key>
+                <Property Name="hasZweigstellen" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Flag" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Land1" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Landx" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="LandToZweigstelle" Relationship="ZGW_RIT_A1_APP_SRV.LandToZweigstelleAss" FromRole="FromRole_LandToZweigstelleAss"
+					ToRole="ToRole_LandToZweigstelleAss"/>
+            </EntityType>
+            <EntityType Name="ItExtDataDxa1" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Action" Type="Edm.String" Nullable="false" MaxLength="20" sap:creatable="true"/>
+                    <PropertyRef Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="true"/>
+                    <PropertyRef Name="Begda" Type="Edm.DateTime" Nullable="false" Precision="7" sap:creatable="true"/>
+                    <PropertyRef Name="Endda" Type="Edm.DateTime" Nullable="false" Precision="7" sap:creatable="true"/>
+                </Key>
+                <Property Name="Action" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Operation" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personalnr" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Begda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Gültig ab" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Gültig bis" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Land" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Land" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ttsc" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="ausgeübte Tätigkeit"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Art" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Art Entsendung BS"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FlagT536cBs1" Type="Edm.Boolean" sap:unicode="false" sap:label="Quelle Besch.St." sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FlagDirektBs1" Type="Edm.Boolean" sap:unicode="false" sap:label="Quelle Besch.St." sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cAnartBs1" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:label="Anschriftenart" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cKeyBs1" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Anschriftenschlüssel" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NameBs1" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:label="Beschäftigungsstelle" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StrasseBs1" Type="Edm.String" MaxLength="33" sap:unicode="false" sap:label="Strasse" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HausnrBs1" Type="Edm.String" MaxLength="9" sap:unicode="false" sap:label="Hausnummer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZusatzBs1" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Anschriftenzusatz" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PlzBs1" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Postleitzahl" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrtBs1" Type="Edm.String" MaxLength="34" sap:unicode="false" sap:label="Ort" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FlagT536cBs2" Type="Edm.Boolean" sap:unicode="false" sap:label="Quelle Besch.St." sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FlagDirektBs2" Type="Edm.Boolean" sap:unicode="false" sap:label="Quelle Besch.St." sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cAnartBs2" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:label="Anschriftenart" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cKeyBs2" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Anschriftenschlüssel" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NameBs2" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:label="Beschäftigungsstelle" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StrasseBs2" Type="Edm.String" MaxLength="33" sap:unicode="false" sap:label="Strasse" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HausnrBs2" Type="Edm.String" MaxLength="9" sap:unicode="false" sap:label="Hausnummer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZusatzBs2" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Anschriftenzusatz" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PlzBs2" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Postleitzahl" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrtBs2" Type="Edm.String" MaxLength="34" sap:unicode="false" sap:label="Ort" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FlagT536cBs3" Type="Edm.Boolean" sap:unicode="false" sap:label="Quelle Besch.St." sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FlagDirektBs3" Type="Edm.Boolean" sap:unicode="false" sap:label="Quelle Besch.St." sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cAnartBs3" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:label="Anschriftenart" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="T536cKeyBs3" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Anschriftenschlüssel" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NameBs3" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:label="Beschäftigungsstelle" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StrasseBs3" Type="Edm.String" MaxLength="33" sap:unicode="false" sap:label="Strasse" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HausnrBs3" Type="Edm.String" MaxLength="9" sap:unicode="false" sap:label="Hausnummer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZusatzBs3" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Anschriftenzusatz" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PlzBs3" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Postleitzahl" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrtBs3" Type="Edm.String" MaxLength="34" sap:unicode="false" sap:label="Ort" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FlagAbl" Type="Edm.Boolean" sap:unicode="false" sap:label="TRUE" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PernrAbl" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Personalnr" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BegdaGez" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Beginndatum" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EnddaGez" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Endedatum" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BegdaTez" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Beginndatum" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EnddaTez" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Endedatum" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Grund" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Grund Ablösung" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HeimatIt0006Subtyp" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Subtyp" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AufenthaltIt0006Subtyp" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Subtyp" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StrasseAufenthalt" Type="Edm.String" MaxLength="33" sap:unicode="false" sap:label="Strasse" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HausnrAufenthalt" Type="Edm.String" MaxLength="9" sap:unicode="false" sap:label="Hausnummer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZusatzAufenthalt" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Anschriftenzusatz" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PlzAufenthalt" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Postleitzahl" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrtAufenthalt" Type="Edm.String" MaxLength="34" sap:unicode="false" sap:label="Ort" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FlagCreateNoA1" Type="Edm.Boolean" sap:unicode="false" sap:label="Flag Erstellen" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FlagPreconditions" Type="Edm.Boolean" sap:unicode="false" sap:label="Voraussetzungen gepr" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="KzAnwerbungOd" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Anwerbung" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="KzArbeitsvertOd" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Arbeitsvertrag" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="KzEntlassungOd" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Kennz. Entlassung" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="KzAufgabenOd" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Kennz. Aufgaben" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Zweigstellen" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Anart"/>
+                    <PropertyRef Name="Ankey"/>
+                </Key>
+                <Property Name="Anart" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Anschriftenart" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ankey" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Anschriftenschlüssel"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Country" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Land" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Antxt" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Text" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="City1" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Ort" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PostCode1" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Postleitzahl"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Street" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Straße" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HouseNum1" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Hausnummer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Region" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Region" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Vertreter" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Personalnummer"/>
+                </Key>
+                <Property Name="Personalnummer" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="LandToZweigstelleAss" sap:content-version="1">
+                <End Type="ZGW_RIT_A1_APP_SRV.Land" Multiplicity="1" Role="FromRole_LandToZweigstelleAss"/>
+                <End Type="ZGW_RIT_A1_APP_SRV.Zweigstellen" Multiplicity="*" Role="ToRole_LandToZweigstelleAss"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_LandToZweigstelleAss">
+                        <PropertyRef Name="Land1"/>
+                    </Principal>
+                    <Dependent Role="ToRole_LandToZweigstelleAss">
+                        <PropertyRef Name="Country"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZGW_RIT_A1_APP_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="DauerantragSet" EntityType="ZGW_RIT_A1_APP_SRV.Dauerantrag" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="LandSet" EntityType="ZGW_RIT_A1_APP_SRV.Land" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ItExtDataDxa1Set" EntityType="ZGW_RIT_A1_APP_SRV.ItExtDataDxa1" sap:creatable="true" sap:updatable="true"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ZweigstellenSet" EntityType="ZGW_RIT_A1_APP_SRV.Zweigstellen" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="VertreterSet" EntityType="ZGW_RIT_A1_APP_SRV.Vertreter" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="LandToZweigstelleAssSet" Association="ZGW_RIT_A1_APP_SRV.LandToZweigstelleAss" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="LandSet" Role="FromRole_LandToZweigstelleAss"/>
+                    <End EntitySet="ZweigstellenSet" Role="ToRole_LandToZweigstelleAss"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self"
+				href="https://webidecp-wxdj8fhu8h.dispatcher.eu2.hana.ondemand.com/destinations/mrzhrcs1d/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/$metadata"
+                xmlns:atom="http://www.w3.org/2005/Atom"/>
+                <atom:link rel="latest-version"
+				href="https://webidecp-wxdj8fhu8h.dispatcher.eu2.hana.ondemand.com/destinations/mrzhrcs1d/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/$metadata"
+                    xmlns:atom="http://www.w3.org/2005/Atom"/>
+                </Schema>
+            </edmx:DataServices>
+        </edmx:Edmx>

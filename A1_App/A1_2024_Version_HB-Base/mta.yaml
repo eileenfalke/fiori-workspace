@@ -1,0 +1,93 @@
+_schema-version: "3.2"
+ID: z_a1antrag_roos_it
+description: A1 App von RoosIT
+version: 0.0.7
+modules:
+  - name: z_a1antrag_roos_it-dest-content
+    type: com.sap.application.content
+    requires:
+    - name: z_a1antrag_roos_it-destination-service
+      parameters:
+        content-target: true
+    - name: z_a1antrag_roos_it-repo-host
+      parameters:
+        service-key:
+          name: z_a1antrag_roos_it-repo-host-key
+    - name: z_a1antrag_roos_it-uaa
+      parameters:
+        service-key:
+          name: z_a1antrag_roos_it-uaa-key
+    parameters:
+      content:
+        instance:
+          destinations:
+          - Name: z_a1antrag_roos_it_repo_host
+            ServiceInstanceName: z_a1antrag_roos_it-html5-srv
+            ServiceKeyName: z_a1antrag_roos_it-repo-host-key
+            sap.cloud.service: z_a1antrag_roos_it
+          - Authentication: OAuth2UserTokenExchange
+            Name: z_a1antrag_roos_it_uaa
+            ServiceInstanceName: z_a1antrag_roos_it-xsuaa-srv
+            ServiceKeyName: z_a1antrag_roos_it-uaa-key
+            sap.cloud.service: z_a1antrag_roos_it
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+  - name: z_a1antrag_roos_it-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: z_a1antrag_roos_it-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - z_a1antrag_roos_it.zip
+          name: z_a1antrag_roos_it
+          target-path: resources/
+  - name: z_a1antrag_roos_it
+    type: html5
+    path: .
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - 'npm run build:cf'
+      supported-platforms: []
+resources:
+- name: z_a1antrag_roos_it-uaa
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json  
+    service: xsuaa
+    service-name: z_a1antrag_roos_it-xsuaa-srv
+    service-plan: application
+- name: z_a1antrag_roos_it-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      version: 1.0.0
+      init_data:
+        instance:
+          existing_destinations_policy: update
+          destinations:
+          - Name: ui5
+            Type: HTTP
+            URL: https://ui5.sap.com
+            ProxyType: Internet
+            Authentication: NoAuthentication
+    service: destination
+    service-name: z_a1antrag_roos_it-destination-service
+    service-plan: lite
+- name: z_a1antrag_roos_it-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: z_a1antrag_roos_it-html5-srv
+    service-plan: app-host
+parameters:
+  deploy_mode: html5-repo

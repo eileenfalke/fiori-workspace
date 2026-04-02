@@ -1,0 +1,171 @@
+{
+    "_version": "1.5.0",
+    "sap.app": {
+        "id": "hcmpaymonver3",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.295"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "tags": {
+            "keywords": [
+                "{{keyWord1}}",
+                "{{keyWord2}}",
+                "{{keyWord3}}"
+            ]
+        },
+        "ach": "PA-FIO-PST",
+        "dataSources": {
+            "HCMFAB_MYPAYSTUBS_SRV": {
+                "uri": "/sap/opu/odata/sap/HCMFAB_MYPAYSTUBS_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml",
+                    "annotations": []
+                }
+            }
+        },
+        "resources": "resources.json",
+        "crossNavigation": {
+            "inbounds": {
+                "hcmpaymonver3-inbound": {
+                    "signature": {
+                        "parameters": {},
+                        "additionalParameters": "allowed"
+                    },
+                    "semanticObject": "MyPaystubs",
+                    "action": "display",
+                    "title": "{{appTitle}}",
+                    "info": "{{appDescription}}",
+                    "icon": "sap-icon://monitor-payments"
+                }
+            }
+        },
+        "sourceTemplate": {
+            "id": "sap.ui.ui5-template-plugin.1worklist",
+            "version": "1.36.2"
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "dependencies": {
+            "minUI5Version": "1.136.8",
+            "libs": {
+                "sap.collaboration": {},
+                "sap.m": {},
+                "sap.ui.comp": {},
+                "sap.ui.core": {},
+                "sap.ui.layout": {},
+                "sap.ushell": {},
+                "sap.uxap": {},
+                "sap.f": {},
+                "sap.suite.ui.generic.template": {},
+                "sap.ui.generic.app": {},
+                "sap.ui.table": {}
+            }
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "hcmpaymonver3.i18n.i18n"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "hcmpaymonver3.view.App",
+            "type": "XML",
+            "id": "app"
+        },
+        "config": {
+            "sapFiori2Adaptation": true
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "viewPath": "hcmpaymonver3.view",
+                "controlId": "app",
+                "controlAggregation": "pages",
+                "bypassed": {
+                    "target": [
+                        "notFound"
+                    ]
+                },
+                "async": true
+            },
+            "routes": [
+                {
+                    "pattern": "",
+                    "name": "paystubsList",
+                    "target": [
+                        "paystubsList"
+                    ]
+                },
+                {
+                    "pattern": "PaystubDisplaySet/({EmployeeNumber},{SequenceNumber})/$value",
+                    "name": "displayPDF",
+                    "target": [
+                        "displayPDF"
+                    ],
+                    "greedy": false
+                }
+            ],
+            "targets": {
+                "paystubsList": {
+                    "viewName": "PaystubsList",
+                    "viewId": "paystubsList",
+                    "viewLevel": 1
+                },
+                "displayPDF": {
+                    "viewName": "DisplayPDF",
+                    "viewId": "displayPDF",
+                    "viewLevel": 2
+                },
+                "notFound": {
+                    "viewName": "NotFound",
+                    "viewId": "notFound"
+                }
+            }
+        },
+        "contentDensities": {
+            "cozy": true,
+            "compact": true
+        },
+        "resources": {
+            "css": [
+              {
+                "uri": "css/style.css"
+              }
+            ]
+        }
+    },
+    "sap.fiori": {
+        "registrationIds": [
+            "F1313AB"
+        ],
+        "archeType": "transactional"
+    },
+    "sap.cloud": {
+        "public": true,
+        "service": "hcmpaymonver3"
+    }
+}

@@ -1,0 +1,83 @@
+<mvc:View controllerName="roosit.dpapp.controller.DisplayPDF" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:semantic="sap.m.semantic" xmlns="sap.m">
+	<semantic:FullscreenPage 
+        id="idDisplayPDFPage" 
+        navButtonPress="onNavBack" 
+        showNavButton="false" 
+        showFooter="{=!!${message>/}.length}"
+		floatingFooter="true"
+        busy="{uiModel>/DisplayPDF/busy}" 
+        busyIndicatorDelay="{uiModel>/DisplayPDF/delay}" 
+        enableScrolling="false">
+		<semantic:content>
+			<FlexBox 
+				width="auto" 
+				alignItems = "Center"
+				justifyContent = "Start"
+				class="sapUiSmallMarginBegin sapUiSmallMarginTop" 
+			>
+				<FormattedText htmlText="&lt;h2>&lt;strong>{selectedConsentForm>/title}&lt;/strong>&lt;h2>" />
+			</FlexBox>
+			<Toolbar id="idDocumentToolbar">
+				<Text text="{i18n>DisplayPDF.DocumentToolbar.currentStatus}:" visible= "{= !${uiModel>/DisplayPDF/showMobileMessageStrip}}"/>
+				<core:Icon id="idCurrentStatusIcon"
+					decorative="true"
+					src="{path:'selectedConsentForm>/status', formatter:'.formatter.getStatusIconByStatus'}"
+					color="{ parts:[{path:'selectedConsentForm>/status'},{value:true}], formatter:'.formatter.getStatusColorByStatus'}"
+					/>
+				<FormattedText id="idCurrentStatusText" htmlText="&lt;span style='{path:'selectedConsentForm>/status', formatter:'.formatter.getStatusStyleColorByStatus'}''>{ path:'selectedConsentForm>/status', formatter:'.formatter.getStatusTextByStatus' }&lt;/span>"/>
+				<ToolbarSpacer visible="true"/>
+				<Button 
+					id = "idChangeStatusButton"
+					text="{i18n>DisplayPDF.DocumentToolbar.changeStatusButton}" 
+					press="onEditStatusPress" 
+					type="Emphasized" 
+					visible="{uiModel>/DisplayPDF/statusChangeEnabled}"
+				/>
+				<Button 
+					text="{i18n>DisplayPDF.DocumentToolbar.changeStatusNotAvailableButton}" 
+					press="" 
+					type="Emphasized" 
+					enabled="false" 
+					visible="{= !${uiModel>/DisplayPDF/statusChangeEnabled}}"
+				/>
+			</Toolbar>
+			<!-- -->
+			<MessageStrip id="idMessageStripNotChangeableReason" showCloseButton="false" showIcon="true" customIcon="sap-icon://display" text="{uiModel>/DisplayPDF/textMessageStripNotChangeableReason}" type="Information" visible="{= !${uiModel>/DisplayPDF/statusChangeEnabled}}"  />
+			<!-- preemtive warning to indicate that popups might be blocked-->
+			<MessageStrip id="mobileMessageStrip" showCloseButton="false" showIcon="true" text="{i18n>DisplayPDF.checkPopupsMobile}" type="Warning" visible="{uiModel>/DisplayPDF/showMobileMessageStrip}"  />
+			<!-- error to indicate that an automatic opening the pdf via popup failed-->
+			<MessageStrip id="popupActuallyBlockedMessageStrip" showCloseButton="false" showIcon="true" text="{i18n>DisplayPDF.popupActuallyBlockedMessageStrip}" type="Error" visible="{uiModel>/DisplayPDF/showPopupActuallyBlockedMessageStrip}"  />
+			<!-- error to indicate that opening the pdf automatically failed-->
+			<MessageStrip id="tryManualDownloadMessageStrip" showCloseButton="false" showIcon="true" text="{i18n>DisplayPDF.tryManualDownloadMessageStrip}" type="Information" visible="{uiModel>/DisplayPDF/showTryManualDownloadMessageStrip}"  />
+			<!-- big custom download-button -->
+			<FlexBox 
+				width="100%" 
+				alignItems = "Center"
+				justifyContent = "Center"
+			>
+				<!--some attributes of the icon are not officially customisable. Those are customised in style.css, using the class customIconButton -->
+				<core:Icon
+					id = "openAsPdfButtonIcon"
+					class = "customIconButton sapUiSmallMargin"
+					decorative = "false"
+					size = "4rem"
+					src = "sap-icon://download"
+					tooltip = "{i18n>DisplayPDF.openPDFInNewWindow}"
+					visible="{uiModel>/DisplayPDF/showManualDownloadButton}"
+					press = "onOpenInNewWindowPressed"
+					backgroundColor = "Contrast"
+					color = "Contrast"
+					activeColor = "Default"
+					activeBackgroundColor = "Default"					
+				/>
+			</FlexBox>
+			<!-- dynamically filled in DisplayPDF.controller.js-->
+			<PDFViewer id="idPdfViewer" source="" isTrustedSource="true" displayType="Embedded" height="90%">
+			</PDFViewer>
+		</semantic:content>
+		<semantic:customFooterContent>
+			<core:Fragment fragmentName="roosit.dpapp.view.fragment.MessagesFragment" type="XML"> </core:Fragment>
+		</semantic:customFooterContent>
+	</semantic:FullscreenPage>
+</mvc:View>

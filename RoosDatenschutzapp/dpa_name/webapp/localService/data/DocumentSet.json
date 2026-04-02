@@ -1,0 +1,27 @@
+[
+    {
+        "docId" : "DPA_TEST_OFFEN",
+        "language" : "EN",
+        "title" : "First test document",
+        "url" : "https://www.tagesschau.de/inland/deutschlandtrend/deutschlandtrend-pdf-148.pdf",
+        "status" : "O",
+        "multiple_changes" : false
+    },
+    {
+        "docId" : "DPA_TEST_ZUGESTIMMT",
+        "language" : "EN",
+        "title" : "Second test document",
+        "url" : "https://www.tagesschau.de/inland/deutschlandtrend/deutschlandtrend-pdf-138.pdf",
+        "status" : "Z",
+        "multiple_changes" : false
+    },
+    {
+        "docId" : "DPA_TEST_ABGELEHNT",
+        "language" : "EN",
+        "title" : "Third test document",
+        "url" : "https://s1.q4cdn.com/806093406/files/doc_downloads/test.pdf",
+        "status" : "A",
+        "multiple_changes" : true,
+        "rejectable": false
+    }
+]

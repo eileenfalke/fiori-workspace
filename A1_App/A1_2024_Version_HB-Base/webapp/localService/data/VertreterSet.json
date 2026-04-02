@@ -1,0 +1,17 @@
+[
+    {
+        "id": "1",
+        "Personalnummer": "1234",
+        "Name": "Mat Managerman"
+    },
+    {
+        "id": "2",
+        "Personalnummer": "2345",
+        "Name": "Susan Supervisor"
+    },
+    {
+        "id": "3",
+        "Personalnummer": "3456",
+        "Name": "Chris Ceo"
+    }
+]

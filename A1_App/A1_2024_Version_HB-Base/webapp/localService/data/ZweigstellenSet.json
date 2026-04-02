@@ -1,0 +1,68 @@
+[
+    {
+        "Anart": "A1",
+        "Ankey": "A1TESTBE",
+        "Country": "BE",
+        "Antxt": "Waffel Warehouse",
+        "City1": "Brüssel",
+        "PostCode1": "12345",
+        "Street": "Waffel Strasse",
+        "HouseNum1": "15b",
+        "Region": ""
+    },
+    {
+        "Anart": "A1",
+        "Ankey": "A1TESTACDE",
+        "Country": "DE",
+        "Antxt": "Roos IT Aachen",
+        "City1": "Aachen",
+        "PostCode1": "52070",
+        "Street": "Jülicher Strasse",
+        "HouseNum1": "72",
+        "Region": ""
+    },
+    {
+        "Anart": "A1",
+        "Ankey": "A1TESTBIDE",
+        "Country": "DE",
+        "Antxt": "Roos IT Bielefeld",
+        "City1": "Bielefeld",
+        "PostCode1": "33615",
+        "Street": "Melanchthonstrasse",
+        "HouseNum1": "31",
+        "Region": ""
+    },
+    {
+        "Anart": "A1",
+        "Ankey": "A1TESTFR",
+        "Country": "FR",
+        "Antxt": "Croissant Cellar",
+        "City1": "Paris",
+        "PostCode1": "19283",
+        "Street": "Croissant Straße",
+        "HouseNum1": "92",
+        "Region": ""
+    },
+    {
+        "Anart": "A1",
+        "Ankey": "A1TESTIT1",
+        "Country": "IT",
+        "Antxt": "Spaghetti Storage",
+        "City1": "Roma RM",
+        "PostCode1": "00179",
+        "Street": "Via Druso",
+        "HouseNum1": "2",
+        "Region": ""
+    },
+    {
+        "Anart": "A1",
+        "Ankey": "A1TESTIT2",
+        "Country": "IT",
+        "Antxt": "Pizza Preservation",
+        "City1": "Paris",
+        "PostCode1": "00186",
+        "Street": "Corso Vittorio Emanuele II",
+        "HouseNum1": "Roma RM",
+        "Region": ""
+    }
+]

@@ -1,0 +1,482 @@
+[
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('DE')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('DE')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "DE",
+        "Landx": "Deutschland",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('DE')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('BE')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('BE')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": true,
+        "Land1": "BE",
+        "Landx": "Belgien",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('BE')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('BG')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('BG')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "BG",
+        "Landx": "Bulgarien",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('BG')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('DK')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('DK')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "DK",
+        "Landx": "Dänemark",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('DK')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('EE')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('EE')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "EE",
+        "Landx": "Estland",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('EE')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('FI')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('FI')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "FI",
+        "Landx": "Finnland",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('FI')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('FR')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('FR')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": true,
+        "Land1": "FR",
+        "Landx": "Frankreich",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('FR')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('GR')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('GR')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "GR",
+        "Landx": "Griechenland",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('GR')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('IE')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('IE')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "IE",
+        "Landx": "Irland",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('IE')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('IS')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('IS')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "IS",
+        "Landx": "Island",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('IS')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('IT')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('IT')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": true,
+        "Land1": "IT",
+        "Landx": "Italien",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('IT')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('HR')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('HR')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "HR",
+        "Landx": "Kroatien",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('HR')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LV')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LV')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "LV",
+        "Landx": "Lettland",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LV')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LI')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LI')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "LI",
+        "Landx": "Liechtenstein",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LI')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LT')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LT')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "LT",
+        "Landx": "Litauen",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LT')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LU')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LU')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "LU",
+        "Landx": "Luxemburg",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('LU')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('MT')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('MT')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "MT",
+        "Landx": "Malta",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('MT')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('NL')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('NL')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "NL",
+        "Landx": "Niederlande",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('NL')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('NO')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('NO')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "NO",
+        "Landx": "Norwegen",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('NO')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('PL')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('PL')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "PL",
+        "Landx": "Polen",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('PL')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('PT')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('PT')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "PT",
+        "Landx": "Portugal",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('PT')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('RO')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('RO')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "RO",
+        "Landx": "Rumänien",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('RO')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('SE')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('SE')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "SE",
+        "Landx": "Schweden",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('SE')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('CH')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('CH')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "CH",
+        "Landx": "Schweiz",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('CH')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('SK')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('SK')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "SK",
+        "Landx": "Slowakei",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('SK')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('SI')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('SI')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "SI",
+        "Landx": "Slowenien",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('SI')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('ES')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('ES')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "ES",
+        "Landx": "Spanien",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('ES')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('CZ')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('CZ')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "CZ",
+        "Landx": "Tschechiche Rep",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('CZ')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('HU')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('HU')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "HU",
+        "Landx": "Ungarn",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('HU')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('GB')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('GB')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "GB",
+        "Landx": "Verein. Königr.",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('GB')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('CY')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('CY')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "CY",
+        "Landx": "Zypern",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('CY')/LandToZweigstelle"
+            }
+        }
+    },
+    {
+        "__metadata": {
+            "id": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('AT')",
+            "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('AT')",
+            "type": "ZGW_RIT_A1_APP_SRV.Land"
+        },
+        "hasZweigstellen": false,
+        "Land1": "AT",
+        "Landx": "Österreich",
+        "LandToZweigstelle": {
+            "__deferred": {
+                "uri": "https://mrzhrcs1d.nat.tds.rz:443/sap/opu/odata/sap/ZGW_RIT_A1_APP_SRV/LandSet('AT')/LandToZweigstelle"
+            }
+        }
+    }
+]

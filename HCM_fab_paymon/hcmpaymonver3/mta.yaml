@@ -1,0 +1,93 @@
+_schema-version: "3.2"
+ID: hcmpaymonver3
+description: A1 App von RoosIT
+version: 0.0.7
+modules:
+  - name: hcmpaymonver3-dest-content
+    type: com.sap.application.content
+    requires:
+    - name: hcmpaymonver3-destination-service
+      parameters:
+        content-target: true
+    - name: hcmpaymonver3-repo-host
+      parameters:
+        service-key:
+          name: hcmpaymonver3-repo-host-key
+    - name: hcmpaymonver3-uaa
+      parameters:
+        service-key:
+          name: hcmpaymonver3-uaa-key
+    parameters:
+      content:
+        instance:
+          destinations:
+          - Name: hcmpaymonver3_repo_host
+            ServiceInstanceName: hcmpaymonver3-html5-srv
+            ServiceKeyName: hcmpaymonver3-repo-host-key
+            sap.cloud.service: hcmpaymonver3
+          - Authentication: OAuth2UserTokenExchange
+            Name: hcmpaymonver3_uaa
+            ServiceInstanceName: hcmpaymonver3-xsuaa-srv
+            ServiceKeyName: hcmpaymonver3-uaa-key
+            sap.cloud.service: hcmpaymonver3
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+  - name: hcmpaymonver3-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: hcmpaymonver3-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - hcmpaymonver3.zip
+          name: hcmpaymonver3
+          target-path: resources/
+  - name: hcmpaymonver3
+    type: html5
+    path: .
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - 'npm run build:cf'
+      supported-platforms: []
+resources:
+- name: hcmpaymonver3-uaa
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json  
+    service: xsuaa
+    service-name: hcmpaymonver3-xsuaa-srv
+    service-plan: application
+- name: hcmpaymonver3-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      version: 1.0.0
+      init_data:
+        instance:
+          existing_destinations_policy: update
+          destinations:
+          - Name: ui5
+            Type: HTTP
+            URL: https://ui5.sap.com
+            ProxyType: Internet
+            Authentication: NoAuthentication
+    service: destination
+    service-name: hcmpaymonver3-destination-service
+    service-plan: lite
+- name: hcmpaymonver3-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: hcmpaymonver3-html5-srv
+    service-plan: app-host
+parameters:
+  deploy_mode: html5-repo

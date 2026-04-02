@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (C) 2009-2019 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="HCMFAB_MYPAYSTUBS_SRV" sap:schema-version="1" xml:lang="en" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+			<EntityType Name="Paystub" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="EmployeeNumber"/>
+					<PropertyRef Name="SequenceNumber"/>
+				</Key>
+				<Property MaxLength="8" Name="EmployeeNumber" Nullable="false" Type="Edm.String" sap:creatable="false" sap:label="Personnel Number" sap:updatable="false"/>
+				<Property Name="SequenceNumber" Nullable="false" Type="Edm.Int32" sap:creatable="false" sap:filterable="false" sap:label="Sequence Number" sap:sortable="false" sap:updatable="false"/>
+				<Property Name="PayrollPeriodStartDate" Precision="7" Type="Edm.DateTime" sap:creatable="false" sap:filterable="false" sap:label="Start Date of Payroll Period" sap:sortable="false" sap:updatable="false"/>
+				<Property Name="PayrollPeriodEndDate" Precision="7" Type="Edm.DateTime" sap:creatable="false" sap:filterable="false" sap:label="End Date of Payroll Period" sap:sortable="false" sap:updatable="false"/>
+				<Property MaxLength="6" Name="PayrollPeriod" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Payroll Period" sap:sortable="false" sap:updatable="false"/>
+				<Property MaxLength="4" Name="PayrollYear" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Payroll Year" sap:sortable="false" sap:updatable="false"/>
+				<Property MaxLength="1" Name="PayrollType" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Payroll Type ID" sap:sortable="false" sap:updatable="false"/>
+				<Property MaxLength="60" Name="PayrollTypeText" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Payroll Type" sap:updatable="false"/>
+				<Property MaxLength="40" Name="OffcycleReasonText" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Offcycle Reason" sap:sortable="false" sap:updatable="false"/>
+				<Property Name="NetpayAmount" Precision="16" Scale="3" Type="Edm.Decimal" sap:creatable="false" sap:filterable="false" sap:label="Take Home Pay" sap:unit="Currency" sap:updatable="false"/>
+				<Property Name="GrosspayAmount" Precision="16" Scale="3" Type="Edm.Decimal" sap:creatable="false" sap:filterable="false" sap:label="Gross Pay" sap:unit="Currency" sap:updatable="false"/>
+				<Property Name="DeductionAmount" Precision="16" Scale="3" Type="Edm.Decimal" sap:creatable="false" sap:filterable="false" sap:label="Deductions" sap:unit="Currency" sap:updatable="false"/>
+				<Property MaxLength="5" Name="Currency" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Currency" sap:semantics="currency-code" sap:sortable="false" sap:updatable="false"/>
+				<Property Name="PayDate" Precision="7" Type="Edm.DateTime" sap:creatable="false" sap:filterable="false" sap:label="Pay Date" sap:updatable="false"/>
+				<Property Name="BonusDate" Precision="7" Type="Edm.DateTime" sap:creatable="false" sap:filterable="false" sap:label="Pay Date Off-Cycle-Payment" sap:sortable="false" sap:updatable="false"/>
+				<NavigationProperty FromRole="FromRole_fromPaystubToPaystubDisplay" Name="toPaystubDisplay" Relationship="HCMFAB_MYPAYSTUBS_SRV.fromPaystubToPaystubDisplay" ToRole="ToRole_fromPaystubToPaystubDisplay"/>
+				<NavigationProperty FromRole="FromRole_fromPaystubToPaystubDownload" Name="toPaystubDownload" Relationship="HCMFAB_MYPAYSTUBS_SRV.fromPaystubToPaystubDownload" ToRole="ToRole_fromPaystubToPaystubDownload"/>
+			</EntityType>
+			<EntityType Name="PaystubDisplay" m:HasStream="true" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="EmployeeNumber"/>
+					<PropertyRef Name="SequenceNumber"/>
+				</Key>
+				<Property MaxLength="8" Name="EmployeeNumber" Nullable="false" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Personnel Number" sap:updatable="false"/>
+				<Property Name="SequenceNumber" Nullable="false" Type="Edm.Int32" sap:creatable="false" sap:filterable="false" sap:label="Sequence Number" sap:sortable="false" sap:updatable="false"/>
+				<Property MaxLength="128" Name="ContentType" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="MIME Type" sap:sortable="false" sap:updatable="false"/>
+			</EntityType>
+			<EntityType Name="PaystubDownload" m:HasStream="true" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="EmployeeNumber"/>
+					<PropertyRef Name="SequenceNumber"/>
+				</Key>
+				<Property MaxLength="8" Name="EmployeeNumber" Nullable="false" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Personnel Number" sap:updatable="false"/>
+				<Property Name="SequenceNumber" Nullable="false" Type="Edm.Int32" sap:creatable="false" sap:filterable="false" sap:label="Sequence Number" sap:sortable="false" sap:updatable="false"/>
+				<Property MaxLength="128" Name="ContentType" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="MIME Type" sap:sortable="false" sap:updatable="false"/>
+			</EntityType>
+			<EntityType Name="EmployeeAssignment" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="EmployeeNumber"/>
+				</Key>
+				<Property MaxLength="8" Name="EmployeeNumber" Nullable="false" Type="Edm.String" sap:creatable="false" sap:label="Personnel Number" sap:sortable="false" sap:updatable="false"/>
+				<NavigationProperty FromRole="FromRole_fromEmployeeAssignmentToPaystubs" Name="toPaystubs" Relationship="HCMFAB_MYPAYSTUBS_SRV.fromEmployeeAssignmentToPaystubs" ToRole="ToRole_fromEmployeeAssignmentToPaystubs"/>
+			</EntityType>
+			<Association Name="fromPaystubToPaystubDownload" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_fromPaystubToPaystubDownload" Type="HCMFAB_MYPAYSTUBS_SRV.Paystub"/>
+				<End Multiplicity="0..1" Role="ToRole_fromPaystubToPaystubDownload" Type="HCMFAB_MYPAYSTUBS_SRV.PaystubDownload"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_fromPaystubToPaystubDownload">
+						<PropertyRef Name="SequenceNumber"/>
+						<PropertyRef Name="EmployeeNumber"/>
+					</Principal>
+					<Dependent Role="ToRole_fromPaystubToPaystubDownload">
+						<PropertyRef Name="SequenceNumber"/>
+						<PropertyRef Name="EmployeeNumber"/>
+					</Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="fromPaystubToPaystubDisplay" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_fromPaystubToPaystubDisplay" Type="HCMFAB_MYPAYSTUBS_SRV.Paystub"/>
+				<End Multiplicity="0..1" Role="ToRole_fromPaystubToPaystubDisplay" Type="HCMFAB_MYPAYSTUBS_SRV.PaystubDisplay"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_fromPaystubToPaystubDisplay">
+						<PropertyRef Name="SequenceNumber"/>
+						<PropertyRef Name="EmployeeNumber"/>
+					</Principal>
+					<Dependent Role="ToRole_fromPaystubToPaystubDisplay">
+						<PropertyRef Name="SequenceNumber"/>
+						<PropertyRef Name="EmployeeNumber"/>
+					</Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="fromEmployeeAssignmentToPaystubs" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_fromEmployeeAssignmentToPaystubs" Type="HCMFAB_MYPAYSTUBS_SRV.EmployeeAssignment"/>
+				<End Multiplicity="*" Role="ToRole_fromEmployeeAssignmentToPaystubs" Type="HCMFAB_MYPAYSTUBS_SRV.Paystub"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_fromEmployeeAssignmentToPaystubs">
+						<PropertyRef Name="EmployeeNumber"/>
+					</Principal>
+					<Dependent Role="ToRole_fromEmployeeAssignmentToPaystubs">
+						<PropertyRef Name="EmployeeNumber"/>
+					</Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<EntityContainer Name="HCMFAB_MYPAYSTUBS_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+				<EntitySet EntityType="HCMFAB_MYPAYSTUBS_SRV.Paystub" Name="PaystubSet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:pageable="false" sap:updatable="false"/>
+				<EntitySet EntityType="HCMFAB_MYPAYSTUBS_SRV.PaystubDisplay" Name="PaystubDisplaySet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:pageable="false" sap:updatable="false"/>
+				<EntitySet EntityType="HCMFAB_MYPAYSTUBS_SRV.PaystubDownload" Name="PaystubDownloadSet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:pageable="false" sap:updatable="false"/>
+				<EntitySet EntityType="HCMFAB_MYPAYSTUBS_SRV.EmployeeAssignment" Name="EmployeeAssignmentSet" sap:addressable="false" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:pageable="false" sap:updatable="false"/>
+				<AssociationSet Association="HCMFAB_MYPAYSTUBS_SRV.fromPaystubToPaystubDownload" Name="fromPaystubToPaystubDownloadSet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PaystubSet" Role="FromRole_fromPaystubToPaystubDownload"/>
+					<End EntitySet="PaystubDownloadSet" Role="ToRole_fromPaystubToPaystubDownload"/>
+				</AssociationSet>
+				<AssociationSet Association="HCMFAB_MYPAYSTUBS_SRV.fromEmployeeAssignmentToPaystubs" Name="fromEmployeeAssignmentToPaystubsSet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="EmployeeAssignmentSet" Role="FromRole_fromEmployeeAssignmentToPaystubs"/>
+					<End EntitySet="PaystubSet" Role="ToRole_fromEmployeeAssignmentToPaystubs"/>
+				</AssociationSet>
+				<AssociationSet Association="HCMFAB_MYPAYSTUBS_SRV.fromPaystubToPaystubDisplay" Name="fromPaystubToPaystubDisplaySet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PaystubSet" Role="FromRole_fromPaystubToPaystubDisplay"/>
+					<End EntitySet="PaystubDisplaySet" Role="ToRole_fromPaystubToPaystubDisplay"/>
+				</AssociationSet>
+			</EntityContainer>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

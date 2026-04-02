@@ -1,0 +1,19 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ResponsivePopover
+		title="{i18n>infoDialogTitel}"
+		class="sapUiPopupWithPadding"
+		placement="Top" 
+		showCloseButton="true">
+		<!--<beginButton>
+			<Button text="{i18n>infoDialogCloseBtn}" press="handleCloseButton" />
+		</beginButton>-->
+		<!--<endButton>
+			<Button text="Action-B" press="handleCloseButton" />
+		</endButton>-->
+		<content>
+			<Text wrapping="true" text="{i18n>infoDialogText}"/>
+		</content>
+	</ResponsivePopover>
+</core:FragmentDefinition>

@@ -1,0 +1,28 @@
+applications:
+- name: roosita1_space-app
+  buildpacks:
+  - https://github.com/cloudfoundry/nodejs-buildpack
+  memory: 512MB
+  disk_quota: 512MB
+  routes: 
+  - route: roosita1_space-approuter-cheerful-emu-hc.cfapps.eu10-004.hana.ondemand.com
+  path: . 
+  env:
+    CF_NODEJS_LOGGING_LEVEL: "error"
+    destinations: >
+      [
+        {
+        "name":"hcm_backend",
+        "url":"https://roosita1_space-app-*.cfapps.eu10.hana.ondemand.com",
+        "forwardAuthToken": true
+        }
+      ]
+    SESSION_TIMEOUT: "10"
+    JWT_REFRESH: "2"
+  services:
+  - roosita1_space-xsuaa
+  - roosita1_space-destination
+  - roosita1_space-html5-runtime
+  - roosita1_space-connectivity
+  - roosita1_space-html5-host
+

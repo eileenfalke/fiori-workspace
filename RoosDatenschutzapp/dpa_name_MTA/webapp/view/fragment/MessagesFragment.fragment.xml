@@ -1,0 +1,11 @@
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Button id="idMessagePopoverButton"
+            visible="{=!!${message>/}.length}"
+            icon="{ path: '/', formatter: '.formatter.messagesButtonIconFormatter' }"
+            type="{ path: '/', formatter: '.formatter.messagesButtonTypeFormatter' }"
+            text= "{=${message>/}.length}"
+            press=".onMessagePopoverPress"
+            ariaHasPopup="Dialog"
+    />
+</core:FragmentDefinition>

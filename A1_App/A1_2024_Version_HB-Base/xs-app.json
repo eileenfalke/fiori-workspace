@@ -1,0 +1,31 @@
+{
+    "welcomeFile": "z_a1antrag_roos_it/index.html",
+    "authenticationMethod": "route",
+    "routes": [  
+      {
+        "source": "^/sap/(.*)$",
+        "target": "/sap/$1",
+        "destination": "roosit_a1_dest",
+        "authenticationType": "none",
+        "csrfProtection": true
+      },
+      {
+        "source": "^/resources/(.*)$",
+        "target": "/resources/$1",
+        "authenticationType": "none",
+        "destination": "ui5"
+      },
+      {
+        "source": "^/test-resources/(.*)$",
+        "target": "/test-resources/$1",
+        "authenticationType": "none",
+        "destination": "ui5"
+      },
+      {
+        "source": "^(.*)$",
+        "target": "$1",
+        "service": "html5-apps-repo-rt",
+        "authenticationType": "xsuaa"
+      }
+    ]
+  }

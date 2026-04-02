@@ -1,0 +1,104 @@
+<mvc:View controllerName="roosit.dpapp.controller.ConsentList" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:semantic="sap.m.semantic" xmlns:core="sap.ui.core" >
+	<semantic:FullscreenPage 
+		id="idConsentListPage" 
+		navButtonPress="" 
+		showNavButton="false" 
+		class="sapUiResponsiveContentPadding" 
+		floatingFooter="false" 
+		showFooter="{=!!${message>/}.length}">
+		<semantic:content>
+			<Table id="idTableConsentList" 
+				items="{}" 
+				growing="true" 
+				itemPress=""
+				noDataText="{i18n>ConsentList.consentList.NoData}"
+				enableBusyIndicator="true" 
+				busyIndicatorDelay="100"
+				sticky="ColumnHeaders,HeaderToolbar"
+				class="">
+				<headerToolbar>
+					<OverflowToolbar>
+						<!-- Title -->
+						<!--<Title id="idConsentTableHeader" text=" {i18n>ConsentList.tableHeader}" visible="true"/>-->
+						<FormattedText htmlText="&lt;h3>&lt;strong>{i18n>ConsentList.tableHeader}&lt;/strong>&lt;/h3>" />
+						<FormattedText htmlText="&lt;strong>({userConsentFormsFiltered>/length})&lt;/strong>" />
+						<ToolbarSpacer id="toolbarSpacerLeft" visible="true"/>
+						<!-- Search Field -->
+						<!--<SearchField id="searchField" 
+							tooltip="{i18n>ConsentList.consentList.searchfieldPlaceholder}" 
+							search="" 
+							liveChange="" 
+							width="auto"
+							showRefreshButton="false"
+							showSearchButton="true"
+							placeholder="{i18n>ConsentList.consentList.searchfieldPlaceholder}"
+							enabled="true">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="{'200px'}"
+									maxWidth="{'300px'}" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>-->
+						<!-- Refresh Button-->
+						<OverflowToolbarButton id="idButtonRefresh" 
+							text="{i18n>ConsentList.consentList.Refresh}" 
+							type="Transparent" 
+							tooltip="{i18n>ConsentList.consentList.RefreshTooltip}" 
+							icon="sap-icon://refresh"
+							press="_onRefreshPressed"
+							busyIndicatorSize="Small"
+							busyIndicatorDelay="100"
+							enabled="{uiModel>/ConsentListTable/reloadPossible}"/>
+						<!-- Sort Button -->
+						<!--<ToolbarSeparator visible="true"/>
+						<OverflowToolbarButton id="toolBtnSort" text="{i18n>sortButtonText}" type="Transparent" tooltip="{i18n>sortTooltip}" icon="sap-icon://sort"
+							press="onSortPressed" enabled="{paystubsView>/toolbarEnabled}"/>-->
+						<!-- Export Button -->
+						<!--<ToolbarSeparator visible="true"/>
+						<OverflowToolbarButton id="toolBtnExport" text="{i18n>exportButtonText}" tooltip="{i18n>exportCSVTooltip}"
+							icon="sap-icon://excel-attachment" press="_onDataExport" enabled="true"
+							visible="true"/>-->
+					</OverflowToolbar>
+				</headerToolbar>
+				<columns>
+					<Column id="idColumnsConsentTitle">
+						<header>
+							<FormattedText htmlText="&lt;strong>{i18n>ConsentList.tableColumnHeaderTitle}&lt;/strong>"/>
+						</header>
+					</Column>
+					<Column id="idColumnsConsentStatus">
+						<header>
+							<FormattedText htmlText="&lt;strong>{i18n>ConsentList.tableColumnHeaderState}&lt;/strong>"/>
+						</header>
+					</Column>
+					<Column id="idColumnsConsentValidityDateRange">
+						<header>
+							<FormattedText htmlText="&lt;strong>{i18n>ConsentList.tableColumnHeaderValidityDateRange}&lt;/strong>"/>
+						</header>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem id="idColumnListItem"
+						type="Navigation"
+						press="onPressTableItem">
+						<cells>
+							<HBox alignItems="Center" justifyContent="Start" >
+								<FormattedText htmlText="{title}" />
+							</HBox>
+							<HBox alignItems="Center" justifyContent="Start">
+								<FormattedText htmlText="&lt;span style='{path:'status', formatter:'.formatter.getStatusStyleColorByStatus'}''>{ path:'status', formatter:'.formatter.formatStatusText' }&lt;/span>"/>
+							</HBox>
+							<HBox alignItems="Center" justifyContent="Start">
+								<FormattedText htmlText="{ parts:[{path:'begda'},{value:true}], formatter:'.formatter.formatDate' } - { parts:[{path:'endda'},{value:true}], formatter:'.formatter.formatDate' }"/>
+							</HBox>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+			<MessageStrip id="idConsentTableLoadErrorMessageStrip" showCloseButton="false" showIcon="true" text="{i18n>ConsentList.consentList.LoadError}" type="Error" visible="{uiModel>/ConsentListTable/loadError}"  />
+        </semantic:content>
+		<semantic:customFooterContent>
+			<core:Fragment fragmentName="roosit.dpapp.view.fragment.MessagesFragment" type="XML"> </core:Fragment>
+		</semantic:customFooterContent>
+	</semantic:FullscreenPage>
+</mvc:View>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title></title>
+	<style>
+		html,
+		body,
+		body>div,
+		#container,
+		#container-uiarea {
+			height: 100%;
+		}
+	</style>
+
+	<script 
+		id="sap-ui-bootstrap" 
+		src="resources/sap-ui-core.js"
+		data-sap-ui-theme="sap_horizon"
+		data-sap-ui-resourceroots='{
+            	"z_a1antrag_roos_it": "."
+        }' 
+		data-sap-ui-compatVersion="edge"
+		data-sap-ui-language="de"
+		data-sap-ui-async="true" 
+		data-sap-ui-preload="async"
+		data-sap-ui-libs="sap.m">
+	</script>
+	<!--data-sap-ui-theme-roots='{"customquartzlightv1roos" : "https://roosit.launchpad.cfapps.eu10.hana.ondemand.com/45e2b558-40d4-4b4f-963d-2e0a4255661c.rtdbnsrtd.rtdnsbrtd-0.0.1/theme/UI5"}'-->
+	<!--data-sap-ui-theme="customquartzlightv1roos"-->
+</head>
+
+<body class="sapUiBody sapUiSizeCompact" id="content">
+	<div 
+		data-sap-ui-component 
+		data-name="z_a1antrag_roos_it" 
+		data-id="container"
+		data-settings='{"id" : "z_a1antrag_roos_it"}' 
+		data-handle-validation="true">
+	</div>
+
+	<script>
+		sap.ui.getCore().attachInit(function () {
+			/*// Enable mock mode if URL contains mock
+			var bMock = new URLSearchParams(window.location.search).has("mock");
+			if (bMock) {
+				console.log("[MockServer] 'mock' in URL, running with mock data");
+
+				sap.ui.require(["z_a1antrag_roos_it/localService/mockserver"], function (mockServer) {
+					mockServer.init();
+
+					// After mock server is ready, start the app manually
+					sap.ui.require(["sap/ui/core/ComponentSupport"]);
+				});
+			} else {
+				// Start the app normally without mock server
+				sap.ui.require(["sap/ui/core/ComponentSupport"]);
+			}*/
+			sap.ui.require(["sap/ui/core/ComponentSupport"]);
+		});
+	</script>
+</body>
+
+</html>

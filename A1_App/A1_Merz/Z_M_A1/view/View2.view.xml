@@ -1,0 +1,337 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" controllerName="z_m_a1_antragZ_M_A1_ANTRAG.controller.View2" displayBlock="true">
+	<App>
+		<pages>
+			<Page title="{i18n>title}">
+				<content>
+				    <f:Form editable="true" id="idForm1">
+				    	<f:title>
+				    		<core:Title text="{i18n>form1Titel}"/>
+				    	</f:title>
+				    		<f:layout>
+				<f:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false"/>
+			</f:layout>
+			<f:formContainers>
+					<!--<f:FormContainer title="Als Vertreter" visible="{vertreterModel>/verteterVorhanden}" >-->
+					<f:FormContainer title="{i18n>vertreterTitel}">
+					<f:formElements>
+						<f:FormElement>
+						<f:fields>
+							<SegmentedButton selectedKey="none" id="idButtonVertreter" class="sapUiTinyMarginBottom" >
+								<items>
+									<SegmentedButtonItem text="{i18n>selfButtonTxt}" key="none"/>
+									<SegmentedButtonItem text="{i18n>subButtonTxt}" enabled="{= ${vertreterModel>/vertreterVorhanden} === true ? true : false}"  key="vertreten"/>
+								</items>
+							</SegmentedButton>
+						</f:fields>
+						</f:FormElement>
+						<f:FormElement>
+							<f:fields>
+								<Select id="idSelectVertreter"  enabled="false"  items="{/VertreterSet}" forceSelection="false">
+									<core:Item key="{Personalnummer}" text="{Name}"/>
+								</Select>
+							</f:fields>
+						</f:FormElement>
+					</f:formElements>
+				</f:FormContainer>
+				<f:FormContainer title="{i18n>landTitel}" >
+					<f:formElements>
+						<f:FormElement id="idFormElementLand" label="{i18n>land}">
+							<f:fields>
+								<Select id="idSelectLand" change="onLandChanged" items="{/LandSet}" forceSelection="false">
+								<core:Item key="{Land1}" text="{Landx}"/>
+								</Select>
+							</f:fields>
+						</f:FormElement>
+					</f:formElements>
+				</f:FormContainer>
+				<f:FormContainer title="{i18n>reason}">
+					<f:formElements>
+						<f:FormElement id="idFormElementGrund" label="{i18n>travelReason}">
+							<f:fields>
+								<Select id="idSelectGrund" items="{/ReisegrundSet}" forceSelection="false">
+								<core:Item key="{TravelReason}" text="{TravelReasonText}"/>
+								</Select>
+							</f:fields>
+						</f:FormElement>
+					</f:formElements>
+				</f:FormContainer>
+				<f:FormContainer title="{i18n>dateRange}">
+					<f:formElements>
+							<f:FormElement label="{i18n>date}">
+							<f:fields>
+							<DateRangeSelection id="idSelectDatum" required="true" change="handleDateChange"     />
+							</f:fields>
+						</f:FormElement>
+					</f:formElements>
+				</f:FormContainer>
+				<f:FormContainer title="{i18n>adress}">
+					<f:formElements>
+				<f:FormElement label="{i18n>name}">
+							<f:fields>
+								<Input id="idInputBezeichnungAd" required="true" liveChange="onValidateDescription" valueStateText="{i18n>valueStateTextDescription}"     />
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>streetNumber}">
+							<f:fields>
+								<Input id="idInputStrasseAd" required="true" liveChange="onValidateStreet" valueStateText="{i18n>valueStateTextStreet}"     />
+								<Input id="idInputHausNrAd" required="true" liveChange="onValidateHouseNumber" valueStateText="{i18n>valueStateTextHouseNumber}"     >
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S4"/>
+									</layoutData>
+								</Input>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>plzCity}">
+							<f:fields>
+								<Input id="idInputPlzAd" required="true" liveChange="onValidatePLZ" valueStateText="{i18n>valueStateTextPLZ}"     >
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S4"/>
+									</layoutData>
+								</Input>       
+								<Input id="idInputStadtAd" required="true" liveChange="onValidateCity" valueStateText="{i18n>valueStateTextCity}"     />
+							</f:fields>
+						</f:FormElement>
+										<f:FormElement label="{i18n>btnCopy}">
+							<f:fields>
+		<MenuButton width="70px" icon="sap-icon://copy">
+			<menu>
+				<Menu id="idCopyMenu" itemSelected="onCopyAdress"     >
+					<items>
+						<MenuItem key="1" text="{i18n>adr1}"/>
+						<MenuItem key="2" text="{i18n>adr2}"/>
+						<MenuItem key="3" text="{i18n>adr3}"/>
+					</items>
+				</Menu>
+			</menu>
+		</MenuButton>
+				</f:fields>
+						</f:FormElement>
+					</f:formElements>
+				</f:FormContainer>
+			</f:formContainers>
+		</f:Form>
+						    <f:Form editable="true" id="idForm2">
+				    	<f:title>
+				    		<core:Title text="{i18n>form2Titel}"/>
+				    	</f:title>
+				    		<f:layout>
+				<f:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false"/>
+			</f:layout>
+			<f:formContainers>
+				<f:FormContainer title="{i18n>adr1}">
+						<f:formElements>
+							
+							<f:FormElement label="{i18n>options}">
+							<f:fields>
+				<SegmentedButton selectedKey="keine" id="idOptionAd1" class="sapUiTinyMarginBottom" >
+					<items>
+						<SegmentedButtonItem text="{i18n>none}" key="keine"/>
+						<SegmentedButtonItem text="{i18n>zweigstelle}" key="zweigstelle" enabled="{= ${zweigstellenModel>/zweigstellenVorhanden} === true ? true : false}"/>
+						<SegmentedButtonItem text="{i18n>input}" key="eingabe"/>
+					</items>
+				</SegmentedButton>
+				<!--<Button icon="sap-icon://copy" tooltip="Adresse kopieren" width="20px" type="Transparent" id="idCopyBtnAd1" press="onCopyAdress" visible="{= ${selectionModel>/selectedOptionAd1} === 'eingabe' ? true : false}"/>-->
+				<!--<Button icon="sap-icon://paste" tooltip="Adresse einfügen" width="20px" type="Transparent" id="idPasteBtnAd1" press="onPasteAdress" visible="{= ${selectionModel>/selectedOptionAd1} === 'eingabe' ? true : false}" />-->
+
+							</f:fields>
+							
+						</f:FormElement>
+							
+						
+						<f:FormElement label="{i18n>zweigstelle}" visible="{= ${selectionModel>/selectedOptionAd1} === 'zweigstelle' ? true : false}">
+							<f:fields>
+					<Select id="idSelectZweigstelleAd1" change="onZweigstelleChanged" visible="{= ${selectionModel>/selectedOptionAd1} === 'zweigstelle' ? true : false}" items="{LandToZweigstelle}">
+					<core:Item key="{Ankey}" text="{Antxt}"/>
+					</Select>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>name}">
+							<f:fields>
+								<Input id="idInputBezeichnungAd1" liveChange="onValidateDescription" valueStateText="{i18n>valueStateTextDescription}" enabled="{= ${selectionModel>/selectedOptionAd1} === 'eingabe' ? true : false}"       />
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>streetNumber}">
+							<f:fields>
+								<Input id="idInputStrasseAd1" liveChange="onValidateStreet" valueStateText="{i18n>valueStateTextStreet}" enabled="{= ${selectionModel>/selectedOptionAd1} === 'eingabe' ? true : false}"       />
+								<Input id="idInputHausNrAd1" liveChange="onValidateHouseNumber" valueStateText="{i18n>valueStateTextHouseNumber}" enabled="{= ${selectionModel>/selectedOptionAd1} === 'eingabe' ? true : false}"       >
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S4"/>
+									</layoutData>
+								</Input>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>plzCity}">
+							<f:fields>
+								<Input id="idInputPlzAd1" liveChange="onValidatePLZ" valueStateText="{i18n>valueStateTextPLZ}" enabled="{= ${selectionModel>/selectedOptionAd1} === 'eingabe' ? true : false}"       >
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S4"/>
+									</layoutData>
+								</Input>       
+								<Input id="idInputStadtAd1" liveChange="onValidateCity" valueStateText="{i18n>valueStateTextCity}" enabled="{= ${selectionModel>/selectedOptionAd1} === 'eingabe' ? true : false}"       />
+							</f:fields>
+						</f:FormElement>
+						
+						<f:FormElement label="{i18n>btnCopy}" visible="{= ${selectionModel>/selectedOptionAd1} === 'eingabe' ? true : false}">
+							<f:fields>
+		<MenuButton width="70px" icon="sap-icon://copy">
+			<menu>
+				<Menu id="idCopyMenu1" itemSelected="onCopyAdress"       >
+					<items>
+						<MenuItem key="" text="{i18n>adress}"/>
+						<MenuItem key="2" text="{i18n>adr2}"/>
+						<MenuItem key="3" text="{i18n>adr3}"/>
+					</items>
+				</Menu>
+			</menu>
+		</MenuButton>
+				</f:fields>
+						</f:FormElement>		
+						
+					</f:formElements>
+				</f:FormContainer>
+							<f:FormContainer title="{i18n>adr2}">
+						<f:formElements>
+							<f:FormElement label="{i18n>options}">
+							<f:fields>
+				<SegmentedButton selectedKey="keine" id="idOptionAd2" class="sapUiTinyMarginBottom"       >
+					<items>
+						<SegmentedButtonItem text="{i18n>none}" key="keine"/>
+						<SegmentedButtonItem text="{i18n>zweigstelle}" key="zweigstelle" enabled="{= ${zweigstellenModel>/zweigstellenVorhanden} === true ? true : false}"/>
+						<SegmentedButtonItem text="{i18n>input}" key="eingabe"/>
+					</items>
+				</SegmentedButton>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>zweigstelle}" visible="{= ${selectionModel>/selectedOptionAd2} === 'zweigstelle' ? true : false}">
+							<f:fields>
+					<Select id="idSelectZweigstelleAd2" change="onZweigstelleChanged" visible="{= ${selectionModel>/selectedOptionAd2} === 'zweigstelle' ? true : false}" items="{LandToZweigstelle}"       >
+					<core:Item key="{Ankey}" text="{Antxt}"/>
+					</Select>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>name}">
+							<f:fields>
+								<Input id="idInputBezeichnungAd2" liveChange="onValidateDescription" valueStateText="{i18n>valueStateTextDescription}" enabled="{= ${selectionModel>/selectedOptionAd2} === 'eingabe' ? true : false}"       />
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>streetNumber}">
+							<f:fields>
+								<Input id="idInputStrasseAd2" liveChange="onValidateStreet" valueStateText="{i18n>valueStateTextStreet}" enabled="{= ${selectionModel>/selectedOptionAd2} === 'eingabe' ? true : false}"       />
+								<Input id="idInputHausNrAd2" liveChange="onValidateHouseNumber" valueStateText="{i18n>valueStateTextHouseNumber}" enabled="{= ${selectionModel>/selectedOptionAd2} === 'eingabe' ? true : false}"       >
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S4"/>
+									</layoutData>
+								</Input>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>plzCity}">
+							<f:fields>
+								<Input id="idInputPlzAd2" liveChange="onValidatePLZ" valueStateText="{i18n>valueStateTextPLZ}" enabled="{= ${selectionModel>/selectedOptionAd2} === 'eingabe' ? true : false}"       >
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S4"/>
+									</layoutData>
+								</Input>       
+								<Input id="idInputStadtAd2" liveChange="onValidateCity" valueStateText="{i18n>valueStateTextCity}" enabled="{= ${selectionModel>/selectedOptionAd2} === 'eingabe' ? true : false}"       />
+							</f:fields>
+						</f:FormElement>
+						
+										<f:FormElement label="{i18n>btnCopy}" visible="{= ${selectionModel>/selectedOptionAd2} === 'eingabe' ? true : false}">
+							<f:fields>
+		<MenuButton width="70px" icon="sap-icon://copy">
+			<menu>
+				<Menu id="idCopyMenu2" itemSelected="onCopyAdress">
+					<items>
+						<MenuItem key="" text="{i18n>adress}"/>
+						<MenuItem key="1" text="{i18n>adr1}"/>
+						<MenuItem key="3" text="{i18n>adr3}"/>
+					</items>
+				</Menu>
+			</menu>
+		</MenuButton>
+				</f:fields>
+						</f:FormElement>
+						
+						
+					</f:formElements>
+				</f:FormContainer>
+							<f:FormContainer title="{i18n>adr3}">
+						<f:formElements>
+							<f:FormElement label="{i18n>options}">
+							<f:fields>
+				<SegmentedButton selectedKey="keine" id="idOptionAd3" class="sapUiTinyMarginBottom"       >
+					<items>
+						<SegmentedButtonItem text="{i18n>none}" key="keine"/>
+						<SegmentedButtonItem text="{i18n>zweigstelle}" key="zweigstelle" enabled="{= ${zweigstellenModel>/zweigstellenVorhanden} === true ? true : false}"/>
+						<SegmentedButtonItem text="{i18n>input}" key="eingabe"/>
+					</items>
+				</SegmentedButton>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>zweigstelle}" visible="{= ${selectionModel>/selectedOptionAd3} === 'zweigstelle' ? true : false}">
+							<f:fields>
+					<Select id="idSelectZweigstelleAd3" change="onZweigstelleChanged" visible="{= ${selectionModel>/selectedOptionAd3} === 'zweigstelle' ? true : false}" items="{LandToZweigstelle}"       >
+					<core:Item key="{Ankey}" text="{Antxt}"/>
+					</Select>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>name}">
+							<f:fields>
+								<Input id="idInputBezeichnungAd3" liveChange="onValidateDescription" valueStateText="{i18n>valueStateTextDescription}" enabled="{= ${selectionModel>/selectedOptionAd3} === 'eingabe' ? true : false}"       />
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>streetNumber}">
+							<f:fields>
+								<Input id="idInputStrasseAd3" liveChange="onValidateStreet" valueStateText="{i18n>valueStateTextStreet}" enabled="{= ${selectionModel>/selectedOptionAd3} === 'eingabe' ? true : false}"       />
+								<Input id="idInputHausNrAd3" liveChange="onValidateHouseNumber" valueStateText="{i18n>valueStateTextHouseNumber}" enabled="{= ${selectionModel>/selectedOptionAd3} === 'eingabe' ? true : false}"       >
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S4"/>
+									</layoutData>
+								</Input>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>plzCity}">
+							<f:fields>
+								<Input id="idInputPlzAd3" liveChange="onValidatePLZ" valueStateText="{i18n>valueStateTextPLZ}" enabled="{= ${selectionModel>/selectedOptionAd3} === 'eingabe' ? true : false}"       >
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S4"/>
+									</layoutData>
+								</Input>       
+								<Input id="idInputStadtAd3" liveChange="onValidateCity" valueStateText="{i18n>valueStateTextCity}" enabled="{= ${selectionModel>/selectedOptionAd3} === 'eingabe' ? true : false}"       />
+							</f:fields>
+						</f:FormElement>
+										<f:FormElement label="{i18n>btnCopy}" visible="{= ${selectionModel>/selectedOptionAd3} === 'eingabe' ? true : false}">
+							<f:fields>
+		<MenuButton width="70px" icon="sap-icon://copy">
+			<menu>
+				<Menu id="idCopyMenu3" itemSelected="onCopyAdress"       >
+					<items>
+						<MenuItem key="" text="{i18n>adress}"/>
+						<MenuItem key="1" text="{i18n>adr1}"/>
+						<MenuItem key="2" text="{i18n>adr2}"/>
+					</items>
+				</Menu>
+			</menu>
+		</MenuButton>
+				</f:fields>
+						</f:FormElement>
+						
+					</f:formElements>
+				</f:FormContainer>
+			</f:formContainers>
+		</f:Form>
+				</content>
+					<footer>
+			<Toolbar>
+				<ToolbarSpacer/>
+				<Button id="idInfoBtn" icon="sap-icon://hint" tooltip="{i18n>btnInfoSeiteTooltip}"  type="Ghost" press="onShowHelp"/>
+				<ToolbarSeparator/>
+				<Button text="{i18n>btnSend}" tooltip="{i18n>btnSendTooltip}" type="Accept" press="onSubmit"/>
+				<Button text="{i18n>btnReset}" tooltip="{i18n>btnResetTooltip}" press="onReset"/>
+			
+				<!--<Button text="test" tooltip="test" press="handleResponsivePopoverPress"/>-->
+			</Toolbar>
+		</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

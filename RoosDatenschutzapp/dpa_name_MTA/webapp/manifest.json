@@ -1,0 +1,161 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "roosit.dpapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.5"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "crossNavigation": {
+      "inbounds": {
+          "intent1": {
+              "signature": {
+                  "parameters": {},
+                  "additionalParameters": "allowed"
+              },
+              "semanticObject": "roositdpapp",
+              "action": "display",
+              "title": "{{appTitle}}",
+              "info": "{{appDescription}}",
+              "icon": "sap-icon://validate"
+          }
+      }
+    },
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.15.0",
+      "toolsId": "7c8ef406-cada-4586-9d17-9841f5bbcf03"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZGW_RIT_DPA_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0",
+          "tokenHandling": false
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://validate",
+      "favIcon": "sap-icon://validate",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "latest",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "roosit.dpapp.i18n.i18n",
+          "supportedLocales": ["de", "en"],
+          "fallbackLocale": "en"
+        }
+      },
+      "RemoteService": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",        
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "roosit.dpapp.view",
+        "clearControlAggregation": false,
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "RouteSection",
+          "pattern": ":?query:",
+          "target": [
+            "consentList"
+          ]
+        },
+        {
+            "pattern": "DisplayPdf/({DocumentId})",
+            "name": "displayPDF",
+            "target": [
+                "displayPDF"
+            ],
+            "greedy": false
+        },
+        {
+            "pattern": "ConsentList",
+            "name": "consentList",
+            "target": [
+                "consentList"
+            ],
+            "greedy": false
+        }
+      ],
+      "targets": {
+        "consentList": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "id": "consentList",
+          "name": "ConsentList",
+          "viewLevel": 1
+        },
+        "displayPDF": {
+          "name": "DisplayPDF",
+          "id": "displayPDF",
+          "viewLevel": 2
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "roosit.dpapp.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }  ,
+  "sap.cloud": {
+    "public": true,
+    "service": "roositdpapp"
+  }
+}

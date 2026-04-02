@@ -1,0 +1,93 @@
+_schema-version: "3.2"
+ID: roositmypaystubs
+description: A1 App von RoosIT
+version: 0.0.7
+modules:
+  - name: roositmypaystubs-dest-content
+    type: com.sap.application.content
+    requires:
+    - name: roositmypaystubs-destination-service
+      parameters:
+        content-target: true
+    - name: roositmypaystubs-repo-host
+      parameters:
+        service-key:
+          name: roositmypaystubs-repo-host-key
+    - name: roositmypaystubs-uaa
+      parameters:
+        service-key:
+          name: roositmypaystubs-uaa-key
+    parameters:
+      content:
+        instance:
+          destinations:
+          - Name: roositmypaystubs_repo_host
+            ServiceInstanceName: roositmypaystubs-html5-srv
+            ServiceKeyName: roositmypaystubs-repo-host-key
+            sap.cloud.service: roositmypaystubs
+          - Authentication: OAuth2UserTokenExchange
+            Name: roositmypaystubs_uaa
+            ServiceInstanceName: roositmypaystubs-xsuaa-srv
+            ServiceKeyName: roositmypaystubs-uaa-key
+            sap.cloud.service: roositmypaystubs
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+  - name: roositmypaystubs-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: roositmypaystubs-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - roositmypaystubs.zip
+          name: roositmypaystubs
+          target-path: resources/
+  - name: roositmypaystubs
+    type: html5
+    path: .
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - 'npm run build:cf'
+      supported-platforms: []
+resources:
+- name: roositmypaystubs-uaa
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json  
+    service: xsuaa
+    service-name: roositmypaystubs-xsuaa-srv
+    service-plan: application
+- name: roositmypaystubs-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      version: 1.0.0
+      init_data:
+        instance:
+          existing_destinations_policy: update
+          destinations:
+          - Name: ui5
+            Type: HTTP
+            URL: https://ui5.sap.com
+            ProxyType: Internet
+            Authentication: NoAuthentication
+    service: destination
+    service-name: roositmypaystubs-destination-service
+    service-plan: lite
+- name: roositmypaystubs-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: roositmypaystubs-html5-srv
+    service-plan: app-host
+parameters:
+  deploy_mode: html5-repo

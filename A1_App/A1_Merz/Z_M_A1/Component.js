@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent","sap/ui/Device","z_m_a1_antragZ_M_A1_ANTRAG/model/models"],function(e,t,i){"use strict";return e.extend("z_m_a1_antragZ_M_A1_ANTRAG.Component",{metadata:{manifest:"json"},init:function(){e.prototype.init.apply(this,arguments);this.setModel(i.createDeviceModel(),"device")}})});
+//# sourceMappingURL=Component.js.map

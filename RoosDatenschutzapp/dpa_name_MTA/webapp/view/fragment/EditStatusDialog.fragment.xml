@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="idDialogEditStatus" busyIndicatorDelay="0" icon="sap-icon://question-mark" title="{= ${uiModel>/DisplayPDF/multipleStatusChange} ? ${i18n>DisplayPDF.EditStatusDialog.titleChange} : ${i18n>DisplayPDF.EditStatusDialog.titlePermanentChange} }" contentWidth="30em">
+        <content>
+            <FormattedText id="idFirstLine" class="sapUiSmallMargin" htmlText="{i18n>DisplayPDF.EditStatusDialog.changeStatusQuestion}" />
+            <FormattedText id="idSecondLine" visible="{uiModel>/DisplayPDF/uiReflectsMultipleStatusChange}" class="sapUiSmallMargin" htmlText="{= ${uiModel>/DisplayPDF/multipleStatusChange} ? ${i18n>DisplayPDF.EditStatusDialog.changeStatusEditableInFuture} : ${i18n>DisplayPDF.EditStatusDialog.changeStatusPermanentSet} }"/>
+            <FormattedText id="idFormattedTextDialogDocumentName" class="sapUiSmallMargin" htmlText="&lt;strong>{selectedConsentForm>/title}&lt;/strong>" />
+        </content>
+        <buttons>
+            <Button 
+					id = "idChangeAcceptButton"
+					text="{= ${uiModel>/DisplayPDF/multipleStatusChange} ? ${i18n>DisplayPDF.EditStatusDialog.acceptButtonText} : ${i18n>DisplayPDF.EditStatusDialog.permanentAcceptButtonText} }" 
+					press="onAcceptStatusChange" 
+					type="Accept" 
+					visible="{uiModel>/DisplayPDF/acceptingEnabled}"
+            />
+            <Button 
+					id = "idChangeRejectButton"
+					text="{= ${uiModel>/DisplayPDF/multipleStatusChange} ? ${i18n>DisplayPDF.EditStatusDialog.rejectButtonText} : ${i18n>DisplayPDF.EditStatusDialog.permanentRejectButtonText} }" 
+					press="onRejectStatusChange" 
+					type="Reject"
+					visible="{uiModel>/DisplayPDF/rejectingEnabled}"
+            />
+            <Button 
+					id = "idChangeCancelButton"
+					text="{i18n>DisplayPDF.EditStatusDialog.cancelButtonText}" 
+					press="onCancelStatusChange" 
+					type="Emphasized" 
+					visible="true"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,7 @@
+<core:FragmentDefinition id="ConsentSortDialogFragment" xmlns:core="sap.ui.core" xmlns="sap.m">
+	<ViewSettingsDialog confirm="onSortDialogConfirmed" id="sortingViewSettingsDialog" sortDescending="true">
+		<sortItems>
+			<ViewSettingsItem id="payDateSorter" key="PayDate" selected="true" text="{/#Paystub/PayDate/@sap:label}"/>
+		</sortItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

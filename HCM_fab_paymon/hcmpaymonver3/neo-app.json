@@ -1,0 +1,15 @@
+{
+	"cacheControl": [{
+		"maxAge": 86400
+	}],
+
+	"routes": [{
+		"path": "/sap/opu/odata",
+		"target": {
+			"type": "destination",
+			"name": "sap_gateway",
+			"entryPath": "/sap/opu/odata/"
+		},
+		"description": "OData server"
+	}]
+}
